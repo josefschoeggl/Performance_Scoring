@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOPSIS Decision Matrix - Workshop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="max-w-4xl mx-auto p-6 bg-white shadow-lg my-8 rounded-lg">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">TOPSIS Decision Matrix</h1>
+        
+        <div class="mb-8 p-4 bg-blue-50 rounded-lg">
+            <h2 class="text-xl font-semibold mb-2 text-blue-900">Alternatives</h2>
+            <ul class="list-disc list-inside text-gray-700">
+                <li>Conventional Recycling Scenario</li>
+                <li>EU Recycling Scenario</li>
+            </ul>
+        </div>
+
+        <div class="mb-6 p-4 bg-yellow-50 rounded-lg">
+            <h3 class="font-semibold mb-2 text-yellow-900">Instructions</h3>
+            <p class="text-sm text-gray-700">
+                Please rate each alternative (Conventional and EU Recycling) for each social criterion below using a scale of 1-5, where:
+            </p>
+            <ul class="list-disc list-inside text-sm text-gray-700 mt-2 ml-4">
+                <li><strong>1</strong> = Very Poor</li>
+                <li><strong>2</strong> = Poor</li>
+                <li><strong>3</strong> = Acceptable</li>
+                <li><strong>4</strong> = Good</li>
+                <li><strong>5</strong> = Excellent</li>
+            </ul>
+        </div>
+
+        <div class="mb-6">
+            <h3 class="text-lg font-semibold mb-3 text-gray-800">Participant Information</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Name (Optional)</label>
+                    <input type="text" id="participantName" placeholder="Your name" class="w-full px-3 py-2 border rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Organization (Optional)</label>
+                    <input type="text" id="participantOrg" placeholder="Your organization" class="w-full px-3 py-2 border rounded">
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-800">Decision Matrix (Rate 1-5)</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white border">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-2 border text-left">Social Criterion</th>
+                            <th class="px-4 py-2 border text-center">Conventional</th>
+                            <th class="px-4 py-2 border text-center">EU Recycling</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="px-4 py-2 border text-sm font-medium">Child Labor</td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="conv-childLabor" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="eu-childLabor" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 border text-sm font-medium">Equal Opportunities / Discrimination</td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="conv-equalOpportunities" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="eu-equalOpportunities" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 border text-sm font-medium">Fair Salary</td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="conv-fairSalary" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="eu-fairSalary" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 border text-sm font-medium">Forced Labor</td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="conv-forcedLabor" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="eu-forcedLabor" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 border text-sm font-medium">Freedom of Association and Collective Bargaining</td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="conv-freedomAssociation" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="eu-freedomAssociation" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 border text-sm font-medium">Health and Safety</td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="conv-healthSafety" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="eu-healthSafety" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 border text-sm font-medium">Working Hours</td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="conv-workingHours" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                            <td class="px-4 py-2 border text-center">
+                                <input type="number" id="eu-workingHours" min="1" max="5" placeholder="1-5" class="w-16 px-2 py-1 border rounded text-center">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-6 text-center space-x-4">
+            <button onclick="downloadCSV()" class="bg-green-600 text-white px-6 py-3 rounded hover:bg-green-700 font-semibold">
+                Download as CSV
+            </button>
+            <button onclick="window.print()" class="bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700 font-semibold no-print">
+                Print
+            </button>
+        </div>
+
+        <div class="mt-8 p-4 bg-gray-50 rounded-lg text-sm text-gray-600">
+            <p><strong>Note:</strong> After completing your evaluation, click "Download as CSV" to save your responses. Please send the CSV file to the workshop organizer.</p>
+        </div>
+    </div>
+
+    <script>
+        var criteria = [
+            { id: 'childLabor', name: 'Child Labor' },
+            { id: 'equalOpportunities', name: 'Equal Opportunities / Discrimination' },
+            { id: 'fairSalary', name: 'Fair Salary' },
+            { id: 'forcedLabor', name: 'Forced Labor' },
+            { id: 'freedomAssociation', name: 'Freedom of Association and Collective Bargaining' },
+            { id: 'healthSafety', name: 'Health and Safety' },
+            { id: 'workingHours', name: 'Working Hours' }
+        ];
+
+        function downloadCSV() {
+            var participantName = document.getElementById('participantName').value || 'Anonymous';
+            var participantOrg = document.getElementById('participantOrg').value || 'N/A';
+            
+            var csvContent = 'Participant Name,Organization,Criterion,Conventional Score,EU Recycling Score\n';
+            
+            var allFilled = true;
+            for (var i = 0; i < criteria.length; i++) {
+                var criterion = criteria[i];
+                var convScore = document.getElementById('conv-' + criterion.id).value;
+                var euScore = document.getElementById('eu-' + criterion.id).value;
+                
+                if (!convScore || !euScore) {
+                    allFilled = false;
+                }
+                
+                convScore = convScore || '';
+                euScore = euScore || '';
+                
+                csvContent += '"' + participantName + '","' + participantOrg + '","' + criterion.name + '",' + convScore + ',' + euScore + '\n';
+            }
+            
+            if (!allFilled) {
+                if (!confirm('Some fields are empty. Do you want to download anyway?')) {
+                    return;
+                }
+            }
+            
+            var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            var link = document.createElement('a');
+            var url = URL.createObjectURL(blob);
+            
+            var timestamp = new Date().toISOString().replace(/[:.]/g, '-').substring(0, 19);
+            var filename = 'TOPSIS_' + participantName.replace(/[^a-z0-9]/gi, '_') + '_' + timestamp + '.csv';
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', filename);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
